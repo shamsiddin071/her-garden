@@ -1,0 +1,52 @@
+:root { --night: #07061a; --petal: #ffe3ea; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--night); }
+body { font-family: "Philosopher", Georgia, serif; color: var(--petal); }
+
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; touch-action: none; }
+.ready #scene { opacity: 1; }
+
+/* Matnlar */
+#titles { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.title {
+  --veil: 0; position: absolute; width: max-content; max-width: 88vw;
+  font-size: calc(var(--size) * clamp(30px, 3.1vw + 1.6vh, 68px)); line-height: 1.12; color: #fff;
+  text-shadow: 0 0 .5em rgba(255, 120, 175, .55), 0 2px 4px rgba(7, 6, 26, .85), 0 0 1.1em rgba(7, 6, 26, .9);
+}
+.title[hidden] { display: none; }
+.title::before {
+  content: ""; position: absolute; inset: -.9em -1.5em; z-index: -1; opacity: var(--veil);
+  background: radial-gradient(closest-side, rgba(7, 6, 26, .72), rgba(7, 6, 26, .45) 55%, transparent);
+}
+.row { display: block; white-space: nowrap; }
+.row .accent { margin-right: .12em; }
+.phone-break { display: none; }
+@media (orientation: portrait) { .phone-break { display: block; } }
+.word, .ch { display: inline-block; }
+.ch { opacity: 0; will-change: transform, opacity; }
+.accent { font-family: "Fleur De Leah", "Segoe Script", cursive; font-size: 1.75em; line-height: .8; color: #ffd3e0; }
+
+/* Boshlash ekrani */
+.start {
+  position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 22px; text-align: center; visibility: hidden;
+  background: radial-gradient(circle at center, rgba(7, 6, 26, .78), rgba(7, 6, 26, .35) 60%, rgba(7, 6, 26, .6)); transition: opacity .7s ease, visibility 0s .7s;
+}
+.ready .start { visibility: visible; }
+.started .start { opacity: 0; visibility: hidden; }
+.start .accent { font-size: clamp(84px, 17vmin, 150px); line-height: 1; }
+.hint { font-size: 16px; opacity: .8; }
+
+button {
+  min-height: 48px; padding: 0 26px; font: inherit; font-size: 19px; color: #fff; cursor: pointer;
+  background: rgba(214, 45, 110, .82); border: 1px solid rgba(255, 211, 224, .6); border-radius: 24px;
+}
+button:hover { background: rgb(226, 62, 125); }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#replay {
+  position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); translate: -50% 0; min-height: 44px; font-size: 16px;
+  background: rgba(30, 16, 52, .8); opacity: 0; visibility: hidden;
+}
+#replay:hover { background: rgba(70, 36, 100, .9); }
+.finale #replay { opacity: 1; visibility: visible; transition: opacity 1s ease 3.5s, visibility 0s 3.5s; }
+
+.error { position: fixed; inset: 0; margin: auto; width: min(420px, 84vw); height: fit-content; text-align: center; font-size: 20px; line-height: 1.4; }

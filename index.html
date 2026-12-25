@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#07061a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+  <title>Your garden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="scene" role="img" aria-label="A garden at night whose flowers rise and form a portrait"></canvas>
+  <div id="titles"></div>
+  <div class="start" id="start">
+    <p class="accent">For you</p>
+    <button id="begin" type="button">Open your garden</button>
+    <p class="hint">Best with sound on</p>
+  </div>
+  <button id="replay" type="button">Watch again</button>
+  <audio id="music" src="music.mp3" preload="auto"></audio>
+  <p class="error" id="error" hidden>This browser could not start 3D graphics (WebGL 2). Please open the page in a recent Chrome, Edge or Safari.</p>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="js/portrait-data.js"></script>
+  <script src="js/flowers.js"></script>
+  <script src="js/music-data.js"></script>
+  <script src="js/captions.js"></script>
+  <script src="js/titles.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
